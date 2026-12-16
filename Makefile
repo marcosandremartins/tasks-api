@@ -1,4 +1,4 @@
-.PHONY: clean install run
+.PHONY: clean install run test
 
 clean:
 	@mvn clean

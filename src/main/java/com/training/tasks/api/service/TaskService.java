@@ -10,31 +10,31 @@ import java.util.Optional;
 @Service
 public class TaskService {
 
-    private final TaskRepository _taskRepository;
+    private final TaskRepository taskRepository;
 
     public TaskService(TaskRepository taskRepository) {
-        this._taskRepository = taskRepository;
+        this.taskRepository = taskRepository;
     }
 
     public List<Task> getAllTasks() {
-        return _taskRepository.findAll();
+        return taskRepository.findAll();
     }
 
     public Optional<Task> getTaskById(Long id) {
-        return _taskRepository.findById(id);
+        return taskRepository.findById(id);
     }
 
     public Task createTask(Task task) {
         if (task.getId() == null) {
-            Long maxId = _taskRepository.findMaxId();
+            Long maxId = taskRepository.findMaxId();
             task.setId(maxId == null ? 1L : maxId + 1L);
         }
 
-        return _taskRepository.save(task);
+        return taskRepository.save(task);
     }
 
     public Optional<Task> updateTask(Long id, Task taskDetails) {
-        return _taskRepository.findById(id).map(existingTask -> {
+        return taskRepository.findById(id).map(existingTask -> {
 
             if (taskDetails.getTitle() != null) {
                 existingTask.setTitle(taskDetails.getTitle());
@@ -45,12 +45,11 @@ public class TaskService {
 
             existingTask.setCompleted(taskDetails.isCompleted());
 
-            return _taskRepository.save(existingTask);
+            return taskRepository.save(existingTask);
         });
     }
 
     public void deleteTaskById(Long id) {
-        Optional<Task> task = _taskRepository.findById(id);
-        task.ifPresent(_taskRepository::delete);
+        taskRepository.deleteById(id);
     }
 }

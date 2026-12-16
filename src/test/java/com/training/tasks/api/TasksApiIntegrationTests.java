@@ -3,20 +3,22 @@ package com.training.tasks.api;
 import io.cucumber.java.Before;
 import io.cucumber.spring.CucumberContextConfiguration;
 import io.restassured.RestAssured;
-import org.junit.jupiter.api.TestInstance;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalServerPort;
 
 @CucumberContextConfiguration
-@SpringBootTest(classes = TasksApiApplication.class)
-@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@SpringBootTest(classes = TasksApiApplication.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 public class TasksApiIntegrationTests {
 
-    @Value("${service.url}")
-    private String apiUrl;
+    private static final String API_BASE_PATH = "/api";
+
+    @LocalServerPort
+    private int port;
 
     @Before
     public void setup() {
-        RestAssured.baseURI = apiUrl;
+        RestAssured.baseURI = "http://localhost";
+        RestAssured.port = port;
+        RestAssured.basePath = API_BASE_PATH;
     }
 }

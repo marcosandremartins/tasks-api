@@ -15,8 +15,8 @@
 
 <h3>Prerequisites</h3>
 
-- [Adoptium Java 21](https://adoptium.net/temurin/releases/?version=21)
-- [Maven](https://maven.apache.org/)
+- [Adoptium Java 25](https://adoptium.net/temurin/releases/?version=25)
+- [Maven 3.9 or later](https://maven.apache.org/)
 - [Make](https://www.make.com/en/integrations/util)
 
 <h3>Cloning</h3>

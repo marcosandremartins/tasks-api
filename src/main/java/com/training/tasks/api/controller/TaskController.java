@@ -12,39 +12,39 @@ import java.util.Optional;
 @RequestMapping("/api/tasks")
 public class TaskController {
 
-    private final TaskService _taskService;
+    private final TaskService taskService;
 
     public TaskController(TaskService taskService) {
-        this._taskService = taskService;
+        this.taskService = taskService;
     }
 
     @GetMapping
     public List<Task> getAllTasks() {
-        return _taskService.getAllTasks();
+        return taskService.getAllTasks();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Task> getTaskById(@PathVariable Long id) {
-        return _taskService.getTaskById(id)
+        return taskService.getTaskById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
     public Task createTask(@RequestBody Task task) {
-        return _taskService.createTask(task);
+        return taskService.createTask(task);
     }
 
     @PatchMapping("/{id}")
     public ResponseEntity<Task> updateTask(@PathVariable Long id, @RequestBody Task taskDetails) {
-        Optional<Task> updatedTask = _taskService.updateTask(id, taskDetails);
+        Optional<Task> updatedTask = taskService.updateTask(id, taskDetails);
         return updatedTask.map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTask(@PathVariable Long id) {
-        _taskService.deleteTaskById(id);
+        taskService.deleteTaskById(id);
         return ResponseEntity.noContent().build();
     }
 }
